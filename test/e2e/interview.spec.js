@@ -652,3 +652,38 @@ test('on a phone, answering keeps the scroll position and the current question s
   });
   expect(chipVisible).toBe(true);
 });
+
+test.describe('SEO', () => {
+  test('the page has search and share metadata, and robots.txt / sitemap.xml point at the canonical URL', async ({ page, request }) => {
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(canonical).toMatch(/^https:\/\/[^%]+\/$/);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${canonical}og-image.png`);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(200);
+    const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(jsonLd).toMatchObject({ '@type': 'WebApplication', url: canonical });
+
+    const robots = await request.get('/robots.txt');
+    expect(robots.headers()['content-type']).toContain('text/plain');
+    expect(await robots.text()).toContain(`Sitemap: ${canonical}sitemap.xml`);
+    expect(await (await request.get('/sitemap.xml')).text()).toContain(`<loc>${canonical}</loc>`);
+    for (const asset of ['/og-image.png', '/apple-touch-icon.png', '/404.html']) {
+      expect((await request.get(asset)).ok(), asset).toBe(true);
+    }
+  });
+
+  test('crawlers without JavaScript get a readable summary, which the app replaces', async ({ browser, page }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const noJs = await context.newPage();
+    await noJs.goto('/');
+    await expect(noJs.getByRole('heading', { level: 1 })).toContainText('Predict the output');
+    await expect(noJs.locator('.seo-fallback ul > li')).toHaveCount(6);
+    await context.close();
+
+    // With JavaScript the app has replaced it.
+    await expect(page.locator('.seo-fallback')).toHaveCount(0);
+  });
+});

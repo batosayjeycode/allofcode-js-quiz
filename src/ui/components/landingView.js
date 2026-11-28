@@ -98,7 +98,7 @@ export function renderLandingView({ questions, durations, preparationMinutes, st
     <section class="landing-hero" aria-labelledby="landing-title">
       <div class="landing-hero__copy">
         <p class="landing-kicker"><span class="landing-kicker__dot" aria-hidden="true"></span>JavaScript interview challenge</p>
-        <h1 class="landing-title" id="landing-title">Predict the output.<br /><span class="landing-title__accent">Prove you know JavaScript.</span></h1>
+        <h1 class="landing-title" id="landing-title">Predict the output. <br /><span class="landing-title__accent">Prove you know JavaScript.</span></h1>
         <p class="landing-lead">
           ${plural(questions.length, 'real-world snippet')}. Read the code, pick what it prints, then run it in a sandbox and
           see if you were right — against the clock.
