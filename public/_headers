@@ -1,5 +1,8 @@
 # Cloudflare Pages response headers.
-# Preview and branch deployments (<hash>.js-quiz.pages.dev, <branch>.js-quiz.pages.dev)
-# must not be indexed as duplicates of production.
+# Production is https://js-quiz.allofcode.com. The *.pages.dev hostnames serve the same
+# content (production alias, preview and branch deployments) and must not be indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex

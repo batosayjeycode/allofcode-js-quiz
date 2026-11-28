@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
  * tags, structured data, robots.txt and sitemap.xml. Override at build time
  * with SITE_URL=https://example.com npm run build.
  */
-const SITE_URL = (process.env.SITE_URL || 'https://js-quiz.pages.dev').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://js-quiz.allofcode.com').replace(/\/+$/, '');
 
 /** Fills `%SITE_URL%` in index.html and emits robots.txt / sitemap.xml for that origin. */
 function seo() {
