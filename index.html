@@ -1,16 +1,95 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="description" content="Interactive JavaScript quiz — predict the result, run the code, compare." />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
     <title>JS Quiz — JavaScript interview challenges</title>
+    <meta
+      name="description"
+      content="Free JavaScript interview quiz: predict the output of real code (closures, the event loop, type coercion, async), run it in a sandbox, and get a scored breakdown with explanations."
+    />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JS Quiz" />
+    <meta property="og:title" content="JS Quiz — Predict the output. Prove you know JavaScript." />
+    <meta
+      property="og:description"
+      content="A timed JavaScript interview challenge: read real snippets, predict what they print, run them in a sandbox and see your score."
+    />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JS Quiz: Predict the output. Prove you know JavaScript." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JS Quiz",
+        "url": "%SITE_URL%/",
+        "description": "A timed JavaScript interview challenge: predict the output of real code, run it in a sandbox, and get a scored breakdown with explanations.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "about": ["JavaScript fundamentals", "Scope and closures", "Array methods", "Type coercion", "Async JavaScript and the event loop"],
+        "educationalUse": "Assessment"
+      }
+    </script>
+
+    <style>
+      /* Static summary for crawlers and link previews that don't run JavaScript. The app replaces it on mount. */
+      .js .seo-fallback {
+        display: none;
+      }
+      .seo-fallback {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 20px;
+        font: 16px/1.6 system-ui, sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <div id="app" class="app"></div>
-    <noscript>This quiz requires JavaScript.</noscript>
+    <div id="app" class="app">
+      <main class="seo-fallback">
+        <h1>JS Quiz — Predict the output. Prove you know JavaScript.</h1>
+        <p>
+          A timed JavaScript interview challenge. Read short, real-world code snippets, predict what each one prints, then run
+          it in a sandbox to see if you were right.
+        </p>
+        <h2>Assessment topics</h2>
+        <ul>
+          <li>JavaScript fundamentals</li>
+          <li>Scope and closures</li>
+          <li>Array and object methods</li>
+          <li>Type coercion</li>
+          <li>Async JavaScript and the event loop</li>
+          <li>Code behavior: <code>this</code>, errors and <code>finally</code></li>
+        </ul>
+        <h2>How it works</h2>
+        <ol>
+          <li>Preparation: 5 minutes to read every question.</li>
+          <li>Choose a quiz duration: 5, 10 or 15 minutes.</li>
+          <li>Quiz: select an answer and run the code. Each run locks that answer.</li>
+          <li>Results: score, accuracy, a difficulty breakdown and answer explanations.</li>
+        </ol>
+        <p>Easy questions are worth 1 point, Medium 2 and Hard 3.</p>
+        <noscript><p><strong>This quiz requires JavaScript.</strong> Enable it in your browser to start.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
