@@ -662,17 +662,33 @@ test.describe('SEO', () => {
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description.length).toBeGreaterThanOrEqual(120);
-    expect(description.length).toBeLessThanOrEqual(200);
+    expect(description.length).toBeLessThanOrEqual(160);
     const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-    expect(jsonLd).toMatchObject({ '@type': 'WebApplication', url: canonical });
+    expect(jsonLd).toMatchObject({ '@type': 'WebApplication', url: canonical, mainEntityOfPage: 'https://allofcode.com/tools/js-quiz/' });
 
     const robots = await request.get('/robots.txt');
     expect(robots.headers()['content-type']).toContain('text/plain');
     expect(await robots.text()).toContain(`Sitemap: ${canonical}sitemap.xml`);
-    expect(await (await request.get('/sitemap.xml')).text()).toContain(`<loc>${canonical}</loc>`);
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+    // A build date would change on every deploy; there is no reliable <lastmod> to give.
+    expect(sitemap).not.toContain('<lastmod>');
     for (const asset of ['/og-image.png', '/apple-touch-icon.png', '/404.html']) {
       expect((await request.get(asset)).ok(), asset).toBe(true);
     }
+  });
+
+  test('the About link to allofcode.com only shows while nothing is timed', async ({ browser, page }) => {
+    // The shared beforeEach already left the landing page in `page`: preparation is timed.
+    await expect(page.getByTestId('about-link')).toHaveCount(0);
+
+    const context = await browser.newContext();
+    const fresh = await context.newPage();
+    await fresh.goto('/');
+    const about = fresh.getByTestId('about-link');
+    await expect(about).toHaveAttribute('href', 'https://allofcode.com/tools/js-quiz/');
+    await expect(about).toHaveAttribute('target', '_blank');
+    await context.close();
   });
 
   test('crawlers without JavaScript get a readable summary, which the app replaces', async ({ browser, page }) => {
@@ -680,7 +696,8 @@ test.describe('SEO', () => {
     const noJs = await context.newPage();
     await noJs.goto('/');
     await expect(noJs.getByRole('heading', { level: 1 })).toContainText('Predict the output');
-    await expect(noJs.locator('.seo-fallback ul > li')).toHaveCount(6);
+    await expect(noJs.locator('.seo-fallback ul > li')).toHaveCount(7);
+    await expect(noJs.getByRole('link', { name: 'How JS Quiz works' })).toHaveAttribute('href', 'https://allofcode.com/tools/js-quiz/');
     await context.close();
 
     // With JavaScript the app has replaced it.

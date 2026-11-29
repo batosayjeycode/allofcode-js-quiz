@@ -9,7 +9,7 @@
     <title>JS Quiz — JavaScript interview challenges</title>
     <meta
       name="description"
-      content="Free JavaScript interview quiz: predict the output of real code (closures, the event loop, type coercion, async), run it in a sandbox, and get a scored breakdown with explanations."
+      content="Free JavaScript interview quiz: predict what real code prints (closures, the event loop, coercion, async), run it in a sandbox and get a scored breakdown."
     />
     <link rel="canonical" href="%SITE_URL%/" />
     <meta name="color-scheme" content="dark light" />
@@ -44,8 +44,18 @@
         "browserRequirements": "Requires JavaScript",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "about": ["JavaScript fundamentals", "Scope and closures", "Array methods", "Type coercion", "Async JavaScript and the event loop"],
-        "educationalUse": "Assessment"
+        "about": [
+          "JavaScript fundamentals",
+          "Scope and hoisting",
+          "Functions",
+          "Arrays and objects",
+          "Async JavaScript",
+          "The event loop",
+          "Error handling"
+        ],
+        "educationalUse": "Assessment",
+        "publisher": { "@type": "Organization", "name": "AllOfCode", "url": "https://allofcode.com/" },
+        "mainEntityOfPage": "https://allofcode.com/tools/js-quiz/"
       }
     </script>
 
@@ -73,20 +83,26 @@
         <h2>Assessment topics</h2>
         <ul>
           <li>JavaScript fundamentals</li>
-          <li>Scope and closures</li>
-          <li>Array and object methods</li>
-          <li>Type coercion</li>
-          <li>Async JavaScript and the event loop</li>
-          <li>Code behavior: <code>this</code>, errors and <code>finally</code></li>
+          <li>Scope and hoisting</li>
+          <li>Functions</li>
+          <li>Arrays and objects</li>
+          <li>Async JavaScript</li>
+          <li>The event loop</li>
+          <li>Error handling</li>
         </ul>
         <h2>How it works</h2>
         <ol>
+          <li>Intro: an untimed overview of the topics, scoring and rules.</li>
           <li>Preparation: 5 minutes to read every question.</li>
           <li>Choose a quiz duration: 5, 10 or 15 minutes.</li>
           <li>Quiz: select an answer and run the code. Each run locks that answer.</li>
           <li>Results: score, accuracy, a difficulty breakdown and answer explanations.</li>
         </ol>
         <p>Easy questions are worth 1 point, Medium 2 and Hard 3.</p>
+        <p>
+          <a href="https://allofcode.com/tools/js-quiz/">How JS Quiz works</a> ·
+          <a href="https://allofcode.com/">AllOfCode</a>
+        </p>
         <noscript><p><strong>This quiz requires JavaScript.</strong> Enable it in your browser to start.</p></noscript>
       </main>
     </div>
