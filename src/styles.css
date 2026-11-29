@@ -325,7 +325,18 @@ kbd {
 }
 .topbar__actions {
   display: flex;
+  align-items: center;
   gap: 8px;
+}
+.topbar__about {
+  padding: 4px 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.topbar__about:hover {
+  color: var(--text);
 }
 
 .layout {

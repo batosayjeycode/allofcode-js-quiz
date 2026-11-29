@@ -7,7 +7,11 @@ import { defineConfig } from 'vite';
  */
 const SITE_URL = (process.env.SITE_URL || 'https://js-quiz.allofcode.com').replace(/\/+$/, '');
 
-/** Fills `%SITE_URL%` in index.html and emits robots.txt / sitemap.xml for that origin. */
+/**
+ * Fills `%SITE_URL%` in index.html and emits robots.txt / sitemap.xml for that origin.
+ * The sitemap has no <lastmod>: a build date would change on every deploy, even when
+ * the page didn't, and search engines learn to ignore dates like that.
+ */
 function seo() {
   return {
     name: 'js-quiz-seo',
@@ -23,7 +27,7 @@ function seo() {
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE_URL}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>
+  <url><loc>${SITE_URL}/</loc></url>
 </urlset>
 `,
       });

@@ -27,6 +27,12 @@ function renderProgress(summary) {
     </div>`;
 }
 
+/**
+ * Link to the tool's page on allofcode.com. Only shown while nothing is timed (intro and
+ * result): opening it during preparation or the quiz would count as a tab switch.
+ */
+const ABOUT_LINK = `<a class="topbar__about" href="https://allofcode.com/tools/js-quiz/" target="_blank" rel="noopener" data-testid="about-link" title="How JS Quiz works, on AllOfCode (opens in a new tab)">About</a>`;
+
 export function renderHeader({ summary, phase, confirmRestart }) {
   return `
     <div class="topbar__brand">
@@ -35,6 +41,7 @@ export function renderHeader({ summary, phase, confirmRestart }) {
     </div>
     ${phase === 'intro' ? '<div class="topbar__progress" aria-hidden="true"></div>' : renderProgress(summary)}
     <div class="topbar__actions">
+      ${phase === 'intro' || phase === 'result' ? ABOUT_LINK : ''}
       ${renderTimer(phase)}
       ${
         phase !== 'result'
